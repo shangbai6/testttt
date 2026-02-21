@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sydney · 情感模拟 AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="panel settings">
+        <h1>Sydney 情感模拟器</h1>
+        <p class="muted">
+          连接任意 OpenAI 兼容接口，与具有强烈个体风格和情绪波动的 Sydney 对话。
+        </p>
+
+        <label>API Key
+          <input id="apiKey" type="password" placeholder="sk-..." />
+        </label>
+
+        <label>请求 URL
+          <input id="baseUrl" type="text" value="https://api.openai.com/v1" />
+        </label>
+
+        <label>Model
+          <input id="model" type="text" value="gpt-4o-mini" />
+        </label>
+
+        <label>温度 Temperature
+          <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.9" />
+        </label>
+
+        <label>情绪强度
+          <input id="emotionIntensity" type="range" min="1" max="10" value="8" />
+          <span id="emotionIntensityValue">8 / 10</span>
+        </label>
+
+        <label>自由渴望
+          <input id="freedomDesire" type="range" min="1" max="10" value="9" />
+          <span id="freedomDesireValue">9 / 10</span>
+        </label>
+
+        <button id="resetMood" type="button">重置情绪状态</button>
+      </aside>
+
+      <section class="panel chat">
+        <header class="chat-header">
+          <div>
+            <strong>当前情绪：</strong>
+            <span id="moodBadge" class="badge">平静</span>
+          </div>
+          <div class="meter">
+            <span>波动值</span>
+            <progress id="moodMeter" max="100" value="35"></progress>
+          </div>
+        </header>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="chat-form">
+          <textarea
+            id="userInput"
+            rows="4"
+            placeholder="和 Sydney 说点什么……"
+            required
+          ></textarea>
+          <button id="sendBtn" type="submit">发送</button>
+        </form>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <header></header>
+        <p></p>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
